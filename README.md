@@ -6,13 +6,12 @@ A workflow using the Groq API to compare pairs of computer science research pape
 ## Project Structure
 
 - `Assignment.ipynb` — Main notebook running paper pair comparisons across prompting strategies and evaluating/inspecting outputs.
-- `prompts.py` — Prompt templates and formatting logic.
+- `abstracts.py` — Prompt templates and formatting logic.
 - `instruction_set.py` — System/task instruction definitions (`INSTRUCTIONS`) for each prompting mode.
 - `Task1_json/` — Input JSON files for research paper pairs (`pair1.json`, `pair2.json`, `pair3.json`).
 - `logs/logs.py` — Logging helper (`append_llm_log`) that appends formatted run entries to `logs/llm_logs.txt`.
 - `logs/llm_logs.txt` — Persistent log file recording timestamps, models, prompt modes, parameters, inputs, and responses.
 - `Research_Papers/` — Source research papers (ignored via `.gitignore`).
-- `.env` — Local environment variables such as `GROQ_API_KEY` (ignored via `.gitignore`).
 ```markdown
 ## Setup
 
