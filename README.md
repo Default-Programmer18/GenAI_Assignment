@@ -44,7 +44,7 @@ GROQ_API_KEY=your_groq_api_key_here
 ## How to Run & Reproduce JSON Outputs
 
 1. Open `Assignment.ipynb` in VS Code, Jupyter, or Google Colab and select your Python environment.
-2. Run the setup and connection cells to load `GROQ_API_KEY`, initialize the Groq client, and import `prompts.py`, `instruction_set.py`, and `logs/logs.py`.
+2. Run the setup and connection cells to load `GROQ_API_KEY`, initialize the Groq client, and import `abstracts.py`, `instruction_set.py`, and `logs/logs.py`.
 3. Run the individual pair/mode cells or the comparison cell across `pair1`, `pair2`, and `pair3` and `zero_shot_prompt`, `few_shot_prompt`, and `Structured_Reasoning` to reproduce all JSON outputs.
 4. Inspect the returned JSON objects in the cell outputs or review the full run history in `logs/llm_logs.txt`.
 
