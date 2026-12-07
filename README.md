@@ -1,4 +1,4 @@
-```markdown
+
 # Research Paper Disagreement Comparator
 
 A workflow using the Groq API to compare pairs of computer science research papers across multiple prompting strategies (`zero_shot_prompt`, `few_shot_prompt`, `Structured_Reasoning`), return structured JSON outputs (`conflicting_claim`, `conflict_type`, `explanation`), and append human-readable run logs to disk.
@@ -13,7 +13,7 @@ A workflow using the Groq API to compare pairs of computer science research pape
 - `logs/llm_logs.txt` — Persistent log file recording timestamps, models, prompt modes, parameters, inputs, and responses.
 - `Research_Papers/` — Source research papers (ignored via `.gitignore`).
 - `.env` — Local environment variables such as `GROQ_API_KEY` (ignored via `.gitignore`).
-
+```markdown
 ## Setup
 
 1. **Install dependencies:**
