@@ -1,0 +1,24 @@
+{
+  "pair_id": "kundu-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain, Byron C. Wallace",
+    "year": 2019,
+    "doi_or_url": "arXiv:1902.10186v3"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe, Yuval Pinter",
+    "year": 2019,
+    "doi_or_url": "arXiv:1908.04626v2"
+  },
+"conflicting_claim": "Whether attention weights in RNN-based NLP models (e.g., BiLSTM encoders) can serve as faithful explanations of model predictions.",
+"conflict_type": "methodological_disagreement",
+
+"evidence_a": "Section 4.1, Table 2, Figures 2-5: Attention weights of the BiLSTM correlate only weakly with gradient-based and leave-one-out feature importance (e.g., mean Kendall tau with gradients of 0.08 on 20News class 0, 0.17 on bAbI 2, 0.20 on CNN).\n Section 4.1, Figure 5: Attention agrees much better with leave-one-out importance for simple Average encoders than for BiLSTM encoders (about 0.375 higher mean correlation), and LOO and gradient importance agree with each other more than either agrees with attention.\n Section 4.2, Figures 6-8: Random permutations of attention change the output very little, and adversarially optimized attention distributions reach JSD close to the 0.69 maximum while keeping the prediction change (TVD) within 0.01 for classification, so very different attention yields equivalent predictions.",
+
+"evidence_b": "Section 3.3, Figure 3: Models trained with different random seeds already differ substantially in attention (high JSD, e.g., on Diabetes negative instances), so Jain and Wallace's per-instance adversarial JSD without a seed-variance baseline looks less distinctive.\n Section 3.4, Table 3: In a frozen-weight, non-contextual MLP, the original BiLSTM attention weights give higher F1 than uniform weights on all four datasets (Diabetes 0.753 vs. 0.404, SST 0.824 vs. 0.812, IMDb 0.905 vs. 0.863), while Jain and Wallace's adversarial weights drop F1 sharply (SST 0.592, IMDb 0.700). \nSection 4, Figure 5, Table 4: A model-consistent adversary trained jointly with the model's parameters reaches JSD above 0.4 only with a small prediction change (e.g., SST: F1 0.823, TVD 0.036, JSD 0.514; Diabetes: F1 0.775, TVD 0.015, JSD 0.409), and Jain and Wallace's per-instance adversary lies well below this trade-off curve. Sections 5-6: Whether attention counts as explanation depends on whether one asks for plausibility or faithfulness.",
+
+"explanation": "Jain and Wallace (2019) argue that attention weights in recurrent (BiLSTM) encoders do not provide faithful explanations for model predictions because attention scores correlate only weakly/inconsistently with gradient and leave-one-out feature importance (Section 4.1, Table 2, Figures 2-5) and because permuting or adversarially optimizing attention distributions can yield similar predictions despite high JSD (Section 4.2, Figures 6-8). Wiegreffe and Pinter (2019) challenge this conclusion on methodological and definitional grounds: they argue that Jain and Wallace detach attention weights from their trained computation graph and optimize per-instance adversarial distributions independently without a random-seed variance baseline (Section 2.1, Figure 1, Section 3.3, Figure 3), and they distinguish 'plausible' explanations from 'faithful' explanations (Sections 5-6). Using a uniform-weights baseline (Section 3.2, Table 2), a non-contextual MLP diagnostic where base LSTM attention weights outperform learned/uniform weights and adversarial weights degrade performance (Section 3.4, Figure 4, Table 3), and a model-consistent adversarial training setup (Section 4, Figure 5, Table 4), Wiegreffe and Pinter show that the manipulability of attention is less extreme under consistent parameterization and that trained attention weights carry useful signal—though they still acknowledge that finding adversarial distributions is possible in some settings and that faithfulness vs. plausibility depends on the definition of explanation."
+}

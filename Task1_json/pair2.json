@@ -1,0 +1,23 @@
+{
+  "pair_id": "kundu-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Scaling Laws for Neural Language Models",
+    "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
+    "year": 2020,
+    "doi_or_url": "arXiv:2001.08361v1"
+  },
+  "paper_b": {
+    "title": "Training Compute-Optimal Large Language Models",
+    "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, Laurent Sifre",
+    "year": 2022,
+    "doi_or_url": "arXiv:2203.15556"
+  },
+  "conflicting_claim":"How a fixed training compute budget should be split between model size (parameters) and the number of training tokens for compute-optimal language models.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 1.2, Eqs. (1.7)-(1.8), Section 6.1: Compute-optimal training scales model size much faster than data (N ∝ C_min^0.73, D ∝ C_min^0.27), i.e. very large models trained on relatively modest data and stopped well before convergence. Section 2.2, Appendix D.6: All models are trained for a fixed 2.5×10^5 steps with a cosine learning-rate decay, and the paper states that the choice of learning-rate schedule is mostly irrelevant as long as it includes warmup and a final decay. Section 2.1: N counts non-embedding parameters only, and compute is approximated as C ≈ 6NBS.",
+
+  "evidence_b": "Abstract, Introduction, Table 1: Model size and training tokens should scale in equal proportions (N ∝ C^0.50, D ∝ C^0.50), so Gopher (280B parameters, 300B tokens) and Megatron-Turing NLG (530B, 270B) are undertrained. Section 2, Appendix B, Figure A1: Kaplan et al. did not match the cosine schedule length to the number of training tokens, and Figure A1 shows this yields suboptimal loss on longer runs and distorts the scaling estimates. Section 3, Table 2: Three approaches over 400+ runs (70M to 16B parameters) give near-equal exponents (a ≈ 0.46-0.50, b ≈ 0.50-0.54). Section 4, Tables 4-6: Chinchilla (70B, 1.4T tokens) outperforms Gopher (280B, 300B tokens) at the same compute budget (MMLU 67.5% vs. 60.0%).",
+  
+  "explanation": "Kaplan et al. (2020) find that, for a fixed compute budget, model size should grow much faster than training data (N ∝ C^0.73, D ∝ C^0.27). Hoffmann et al. (2022) find that parameters and tokens should scale equally (N ∝ C^0.50, D ∝ C^0.50), and show that Chinchilla (70B) beats the larger Gopher (280B) at equal compute. They attribute the gap mainly to Kaplan et al.'s training setup, notably a fixed learning-rate schedule not matched to each run's token count, so the disagreement is methodological and shows up as different scaling exponents."
+}

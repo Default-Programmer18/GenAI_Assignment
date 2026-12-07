@@ -1,7 +1,8 @@
 # Virtual / Conda environments
 env/
-venv/
-.venv/
+
+#environment files
+.env
 
 # Jupyter Notebook checkpoints & caches
 .ipynb_checkpoints/
@@ -12,13 +13,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# OS & Editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+
 
 # Research PDFs
-pair1/*.pdf
-pair2/*.pdf
-pair3/*.pdf
+Research_Papers/*

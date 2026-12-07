@@ -1,0 +1,20 @@
+{
+  "pair_id": "kundu-pair1" ,
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "http://dx.doi.org/10.1145/3038912.3052569 (arXiv:1708.05031v2)"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "arXiv:2005.09683v2"
+  },
+"conflicting_claim": "Whether MLP-based learned similarity functions (MLP, NeuMF) outperform a properly tuned dot-product matrix factorization model for implicit-feedback item recommendation.",  "conflict_type": "replication_failure",
+  "evidence_a": "Abstract, Section 1: Replacing the inner product with an MLP to learn the user-item interaction function yields significant improvements over state-of-the-art implicit CF methods. Section 4.1, Table 1: Evaluated on MovieLens 1M and Pinterest with leave-one-out splits, ranking the held-out item among 100 sampled negatives, with HR@10 and NDCG@10. Section 4.2, Figures 4-5: NeuMF achieves the best HR@10 and NDCG@10 on both datasets, with average relative improvements of 4.5% over eALS and 4.9% over BPR. Section 4.4, Tables 3-4: Stacking non-linear hidden layers improves over shallower networks.",
+  "evidence_b": "Section 3.3, Figure 2, Appendix A: Re-evaluating on the same MovieLens 1M and Pinterest setup, with hyperparameters tuned on a separate tuning split, a simple dot-product MF outperforms MLP across all datasets, metrics and embedding dimensions, and outperforms NeuMF in all but one data point. Section 3.4, Table 1: Paper A's reported MLP/NeuMF results were selected on the test set, and a tuned MF at d = 192 reaches HR@10 0.7294 on MovieLens and 0.8895 on Pinterest. Section 4, Figure 3: In a synthetic task, an MLP approximates a dot product only with large capacity and a lot of data, with error still above 0.02 at d = 128 and 128,000 users. Section 5: Dot products allow sublinear nearest-neighbor retrieval, whereas MLPs do not.",
+  "explanation": "He et al. (2017) report that MLP-based and fused (NeuMF) similarity functions significantly outperform dot-product matrix factorization on MovieLens and Pinterest. Rendle et al. (2020) repeat the evaluation on the same datasets and metrics with properly tuned hyperparameters and a separate tuning split, and find that a simple dot-product MF outperforms MLP and NeuMF. They attribute the earlier result to insufficient baseline tuning and test-set selection, and argue that MLPs struggle to learn a dot product and are costly for retrieval."
+}
